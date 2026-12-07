@@ -95,8 +95,8 @@ button svg{width:1.125rem;height:1.125rem;flex:none}
 <form id="form" onsubmit="return false" autocomplete="off">
 <fieldset>
 <legend>Mula dengan templat</legend>
-<p class="hint">Pilih satu untuk mengisi borang, atau langkau ke bawah dan isi sendiri.</p>
-<div id="chips"></div>
+<p class="hint">Pilih satu untuk mengisi borang, atau langkau dan isi sendiri.</p>
+<div class="field"><label for="tpl">Pilih templat</label><select id="tpl"></select></div>
 </fieldset>
 
 <fieldset>
@@ -217,13 +217,10 @@ const G=[['Perancangan',['Rancangan Pengajaran Harian (RPH)','Aktiviti Pembelaja
  ['Penerangan',['Nota Ringkas Topik','Terangkan Konsep Dengan Mudah','Bantu Belajar Sendiri (Pelajar)']],
  ['Komunikasi',['Surat / Mesej Kepada Ibu Bapa']],
  ['Projek kreatif dan digital',['Game Pendidikan (HTML)','Game Interaktif (HTML)','Slaid Pendidikan','Video Affiliate (Gemini / Flow)']]];
-const chips=document.getElementById('chips');
-G.forEach(([n,ks])=>{const d=document.createElement('div');d.className='grp';d.innerHTML='<p class="gl">'+n+'</p><div class="chips"></div>';
-  ks.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=k;b.setAttribute('aria-pressed','false');d.lastChild.append(b)});chips.append(d)});
-chips.onclick=e=>{
-  const b=e.target.closest('.chip');if(!b)return;
-  const d=T[b.textContent];
-  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+const tpl=document.getElementById('tpl');
+tpl.innerHTML='<option value="">Tiada, isi sendiri</option>'+G.map(([n,ks])=>'<optgroup label="'+n+'">'+ks.map(k=>'<option>'+k+'</option>').join('')+'</optgroup>').join('');
+tpl.onchange=()=>{
+  const d=T[tpl.value];if(!d)return;
   f.forEach(x=>{if(x.type==='checkbox')x.checked=true;else if(x.tagName==='SELECT')x.value=d[x.dataset.k]||(x.dataset.k==='bahasa'?'Bahasa Melayu':'');else x.value=d[x.dataset.k]||''});
   build();save();msg.textContent='Templat dimuatkan. Gantikan teks yang ditanda kuning.';
 };
@@ -239,7 +236,7 @@ const copy=async()=>{
   catch{const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Tekan Ctrl+C untuk salin (teks sudah dipilih).'}
 };
 btnCopy.forEach(b=>b.onclick=copy);
-document.getElementById('reset').onclick=()=>{f.forEach(e=>e.type==='checkbox'?e.checked=true:e.tagName==='SELECT'?e.selectedIndex=0:e.value='');chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));build();save();msg.textContent=''};
+document.getElementById('reset').onclick=()=>{f.forEach(e=>e.type==='checkbox'?e.checked=true:e.tagName==='SELECT'?e.selectedIndex=0:e.value='');tpl.selectedIndex=0;build();save();msg.textContent=''};
 setBtn(false);load();build();
 </script>
 </body>
