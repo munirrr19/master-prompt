@@ -91,6 +91,15 @@ button svg{width:1.125rem;height:1.125rem;flex:none}
   .result .btns .main{display:none}
   .result .btns .alt{flex:1}
 }
+#isi{margin-top:var(--s4)}
+#isi[hidden]{display:none}
+#lain{margin-top:var(--s4)}
+#lain>summary{min-height:52px;padding:var(--s3) var(--s4);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);font-weight:600;cursor:pointer;list-style:none}
+#lain>summary::-webkit-details-marker{display:none}
+#lain>summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--accent)}
+#lain[open]>summary::after{content:"\2212"}
+#lain[open]>summary{margin-bottom:var(--s4)}
+#lain>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* copy feedback */
 #msg{position:fixed;z-index:2;left:50%;bottom:calc(5.75rem + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 2rem);margin:0;min-height:0;padding:var(--s3) var(--s4);background:var(--ink);color:#fff;border-radius:var(--r);font-size:.9375rem;font-weight:600;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,1rem);transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.3),visibility .2s}
 #msg.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -110,7 +119,7 @@ button.main.done svg path{stroke-dasharray:24;animation:draw .35s .1s ease-out b
 <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="3" width="34" height="42" rx="6" fill="#fffdf9"/><path d="M14 14h20M14 21h20M14 35h13" stroke="#0b5d55" stroke-width="3.5" stroke-linecap="round"/><path d="M14 28h17" stroke="#f2c94c" stroke-width="3.5" stroke-linecap="round"/></svg>
 <h1>Penjana Master Prompt</h1>
 </div>
-<p>Pilih templat, isi bahagian bertanda <mark>kuning</mark>, kemudian salin ke ChatGPT, Claude, Gemini atau AI lain.</p>
+<p>Pilih templat, <mark>isi kotak kosong</mark>, kemudian salin ke ChatGPT, Claude, Gemini atau AI lain.</p>
 </div></header>
 
 <div class="wrap"><main>
@@ -121,6 +130,13 @@ button.main.done svg path{stroke-dasharray:24;animation:draw .35s .1s ease-out b
 <div class="field"><label for="tpl">Pilih templat</label><select id="tpl"></select></div>
 </fieldset>
 
+<fieldset id="isi" hidden>
+<legend>Isi maklumat</legend>
+<div id="fills"></div>
+</fieldset>
+
+<details id="lain" open>
+<summary>Butiran lain (boleh diubah)</summary>
 <fieldset>
 <legend>Tugasan</legend>
 <div class="field"><label for="tugas">Apa yang anda mahu AI buat? <small>Contoh: tulis surat jemputan majlis, rancang menu mingguan, ringkaskan artikel</small></label>
@@ -165,6 +181,7 @@ button.main.done svg path{stroke-dasharray:24;animation:draw .35s .1s ease-out b
 <textarea id="contoh" data-k="contoh"></textarea></div>
 <label class="check"><input type="checkbox" id="tanya" data-k="tanya" checked><span>Suruh AI bertanya dahulu jika maklumat kurang jelas</span></label>
 </fieldset>
+</details>
 </form>
 
 <aside class="result" aria-labelledby="h-out">
@@ -193,7 +210,35 @@ const btnCopy=[document.getElementById('salin'),document.getElementById('salin2'
 const setBtn=(ok)=>btnCopy.forEach(b=>b.innerHTML=(ok?ICON.ok:ICON.copy)+'<span>'+(ok?'Disalin':'Salin prompt')+'</span>');
 let text='';
 
+const BLANK=/\[[^\]\n]+\]/g;
+let fills={},shown='';
+const nice=x=>{const l=x.trim().toLowerCase().replace(/\b(ajk|pibg|rm)\b/g,m=>m.toUpperCase()).replace(/\btiktok\b/g,'TikTok');return l.charAt(0).toUpperCase()+l.slice(1)};
+function describe(blank,before){
+  const inner=blank.slice(1,-1), [name,ex]=inner.split(/,?\s*CONTOH:\s*/i);
+  const ctx=before.match(/(?:^|[.!?]\s+|\n)([^.!?\n:\[\]]{2,60}):\s*$/);
+  const label=ctx?ctx[1].trim():nice(name)||'Maklumat';
+  const hint=ex!==undefined?'Contoh: '+ex.toLowerCase():nice(inner).toLowerCase()===label.toLowerCase()?'':nice(inner);
+  return {label,hint,long:/SENARAI|CATATAN|HURAIAN|BUTIRAN|PENGETAHUAN|BAHAGIAN|KEKUATAN|KELEMAHAN|TAMPAL|\[AKTIVITI/.test(blank)};
+}
+function renderFills(){
+  const found=new Map();
+  ['tugas','konteks','audiens','panjang','peranan','wajib','elak'].forEach(k=>{const x=v(k);for(const m of x.matchAll(BLANK))if(!found.has(m[0]))found.set(m[0],describe(m[0],x.slice(0,m.index)))});
+  const key=[...found.keys()].join('|');
+  if(key===shown)return;
+  shown=key;
+  document.getElementById('isi').hidden=!found.size;
+  document.getElementById('fills').replaceChildren(...[...found].map(([blank,d],i)=>{
+    const wrap=document.createElement('div'),label=document.createElement('label'),e=document.createElement(d.long?'textarea':'input');
+    wrap.className='field';e.id=label.htmlFor='fill'+i;label.textContent=d.label;
+    if(d.hint){const h=document.createElement('small');h.textContent=d.hint;label.append(h)}
+    e.value=fills[blank]||'';
+    e.oninput=()=>{fills[blank]=e.value;build();save()};
+    wrap.append(label,e);return wrap;
+  }));
+}
+
 function build(){
+  renderFills();
   const s=[];
   if(v('tugas')){
     const sec=(h,t)=>t&&s.push('# '+h+'\n'+t);
@@ -218,11 +263,12 @@ function build(){
     ].map((x,i)=>(i+1)+'. '+x).join('\n'));
     sec('PIAWAIAN KUALITI','- Spesifik dan konkrit, dengan contoh sebenar. Elakkan ayat umum yang boleh dipakai untuk apa-apa topik.\n- Jangan reka fakta, angka, sumber atau petikan. Jika tidak pasti, tulis (PERLU SEMAK).\n- Terus kepada hasil, tanpa pengenalan atau penutup yang panjang.\n- Hasil mesti sedia digunakan tanpa suntingan besar.');
   }
-  text=s.join('\n\n');
-  out.innerHTML=text?esc(text).replace(/\[[^\]\n]+\]/g,'<mark>$&</mark>'):'<p class="empty"><strong>Belum ada prompt.</strong> Isi ruangan Tugasan atau pilih satu templat di atas, dan prompt akan muncul di sini.</p>';
-  const w=text.split(/\s+/).filter(Boolean).length, b=(text.match(/\[[^\]\n]+\]/g)||[]).length;
+  const raw=s.join('\n\n'), val=m=>(fills[m]||'').trim();
+  text=raw.replace(BLANK,m=>val(m)||m);
+  out.innerHTML=text?raw.split(/(\[[^\]\n]+\])/).map((x,i)=>i%2?(val(x)?esc(val(x)):'<mark>'+esc(x)+'</mark>'):esc(x)).join(''):'<p class="empty"><strong>Belum ada prompt.</strong> Isi ruangan Tugasan atau pilih satu templat di atas, dan prompt akan muncul di sini.</p>';
+  const w=text.split(/\s+/).filter(Boolean).length, b=new Set((raw.match(BLANK)||[]).filter(m=>!val(m))).size;
   document.getElementById('count').textContent=w+' patah perkataan';
-  document.getElementById('warn').textContent=b?b+' ruang [ ] belum diganti (ditanda kuning)':'';
+  document.getElementById('warn').textContent=b?b+' kotak belum diisi (ditanda kuning)':'';
 }
 
 const T={
@@ -254,13 +300,15 @@ const G=[['Perancangan',['Rancangan Pengajaran Harian (RPH)','Aktiviti Pembelaja
 const tpl=document.getElementById('tpl');
 tpl.innerHTML='<option value="">Tiada, isi sendiri</option>'+G.map(([n,ks])=>'<optgroup label="'+n+'">'+ks.map(k=>'<option>'+k+'</option>').join('')+'</optgroup>').join('');
 tpl.onchange=()=>{
-  const d=T[tpl.value];if(!d)return;
+  const d=T[tpl.value];if(!d){document.getElementById('lain').open=true;return}
   f.forEach(x=>{if(x.type==='checkbox')x.checked=true;else if(x.tagName==='SELECT')x.value=d[x.dataset.k]||(x.dataset.k==='bahasa'?'Bahasa Melayu':'');else x.value=d[x.dataset.k]||''});
-  build();save();msg.textContent='Templat dimuatkan. Gantikan teks yang ditanda kuning.';
+  fills={};shown=null;build();save();
+  document.getElementById('lain').open=!shown;
+  toast(shown?'Templat dimuatkan. Isi kotak di bawah.':'Templat dimuatkan.');
 };
 
-function save(){try{localStorage.mp=JSON.stringify(Object.fromEntries(f.map(e=>[e.dataset.k,e.type==='checkbox'?e.checked:e.value])))}catch{}}
-function load(){try{const d=JSON.parse(localStorage.mp||'{}');f.forEach(e=>{const x=d[e.dataset.k];if(x!==undefined)e.type==='checkbox'?e.checked=x:e.value=x})}catch{}}
+function save(){try{localStorage.mp=JSON.stringify({...Object.fromEntries(f.map(e=>[e.dataset.k,e.type==='checkbox'?e.checked:e.value])),fills,tpl:tpl.value})}catch{}}
+function load(){try{const d=JSON.parse(localStorage.mp||'{}');fills=d.fills||{};tpl.value=d.tpl||'';f.forEach(e=>{const x=d[e.dataset.k];if(x!==undefined)e.type==='checkbox'?e.checked=x:e.value=x})}catch{}}
 
 f.forEach(e=>e.addEventListener('input',()=>{build();save()}));
 let t,tm;
@@ -272,9 +320,10 @@ const copy=async()=>{
   catch{const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Tekan Ctrl+C untuk salin (teks sudah dipilih).')}
 };
 btnCopy.forEach(b=>b.onclick=copy);
-document.getElementById('reset').onclick=()=>{f.forEach(e=>e.type==='checkbox'?e.checked=true:e.tagName==='SELECT'?e.selectedIndex=0:e.value='');tpl.selectedIndex=0;build();save();msg.classList.remove('show')};
+document.getElementById('reset').onclick=()=>{f.forEach(e=>e.type==='checkbox'?e.checked=true:e.tagName==='SELECT'?e.selectedIndex=0:e.value='');tpl.selectedIndex=0;fills={};shown=null;build();save();document.getElementById('lain').open=true;msg.classList.remove('show')};
 const form=document.getElementById('form');form.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))document.body.classList.add('typing')});form.addEventListener('focusout',()=>document.body.classList.remove('typing'));
 setBtn(false);load();build();
+if(shown)document.getElementById('lain').open=false;
 </script>
 </body>
 </html>
