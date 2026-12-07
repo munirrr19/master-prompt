@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Master Prompt">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Penjana Master Prompt</title>
 <meta name="description" content="Isi maklumat, dapatkan prompt tersusun yang boleh digunakan di ChatGPT, Claude, Gemini dan AI lain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,10 +33,12 @@
   --sheet:#0c0b08; --sheet-ink:#ece8dd; --sheet-line:#2a2822;
 }}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,select,label,.check{touch-action:manipulation}
+select{-webkit-appearance:none;appearance:none;padding-right:2.25rem;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .875rem center}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;padding-bottom:calc(5rem + env(safe-area-inset-bottom));counter-reset:step}
-.wrap{max-width:68rem;margin:0 auto;padding:0 var(--s4)}
-header{padding:var(--s6) 0 var(--s5);border-bottom:1px solid var(--line)}
+.wrap{max-width:68rem;margin:0 auto;padding:0 max(var(--s4),env(safe-area-inset-left)) 0 max(var(--s4),env(safe-area-inset-right))}
+header{padding:calc(var(--s6) + env(safe-area-inset-top)) 0 var(--s5);border-bottom:1px solid var(--line)}
 h1{margin:0;font:600 clamp(1.75rem,4vw,2.5rem)/1.1 Newsreader,Georgia,serif;letter-spacing:-.01em}
 header p{margin:var(--s3) 0 0;max-width:38rem;color:var(--mute)}
 main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:var(--s6);padding:var(--s5) 0 var(--s6);align-items:start}
@@ -80,6 +91,8 @@ button svg{width:1.125rem;height:1.125rem;flex:none}
 @media(max-width:900px){
   .bar{display:block;position:fixed;inset:auto 0 0 0;padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
   .bar button{width:100%}
+  body.typing .bar{display:none}
+  #out{max-height:60dvh}
   .result .btns .main{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -238,6 +251,7 @@ const copy=async()=>{
 };
 btnCopy.forEach(b=>b.onclick=copy);
 document.getElementById('reset').onclick=()=>{f.forEach(e=>e.type==='checkbox'?e.checked=true:e.tagName==='SELECT'?e.selectedIndex=0:e.value='');tpl.selectedIndex=0;build();save();msg.textContent=''};
+const form=document.getElementById('form');form.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))document.body.classList.add('typing')});form.addEventListener('focusout',()=>document.body.classList.remove('typing'));
 setBtn(false);load();build();
 </script>
 </body>
