@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penjana MASTER PROMPT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f6f4ef;color:#222}
+main{max-width:1000px;margin:0 auto;padding:20px;display:grid;gap:20px;grid-template-columns:1fr 1fr}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+header{grid-column:1/-1}
+h1{margin:0;font-size:1.6rem}
+header p{margin:4px 0 0;color:#555}
+section{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 4px #0001}
+label{display:block;font-weight:600;margin-top:14px}
+label:first-child{margin-top:0}
+small{display:block;font-weight:400;color:#666}
+input,select,textarea{width:100%;margin-top:4px;padding:10px;font:inherit;border:1px solid #bbb;border-radius:8px;background:#fff}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:2px solid #0f766e;border-color:#0f766e}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px}
+.chk input{width:auto;margin:0}
+#out{min-height:380px;font:14px/1.5 ui-monospace,Consolas,monospace;background:#fafafa}
+.btns{display:flex;gap:8px;margin-top:10px}
+button{padding:12px 18px;font:inherit;font-weight:600;border:0;border-radius:8px;cursor:pointer;background:#0f766e;color:#fff;flex:1}
+button.sec{background:#e5e1d8;color:#222;flex:0 0 auto}
+button:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+.sticky{position:sticky;top:20px;align-self:start}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Penjana MASTER PROMPT</h1>
+<p>Isi maklumat di kiri. Prompt siap di kanan, salin dan tampal ke ChatGPT, Claude, Gemini, Copilot atau mana-mana AI.</p>
+</header>
+
+<section id="form">
+<label for="tpl">Pilih templat siap (pilihan)<small>Pilih, kemudian gantikan teks dalam [kurungan siku] dengan maklumat anda</small></label>
+<select id="tpl"></select>
+<label for="tugas">Apa yang anda mahu AI buat? *<small>Contoh: tulis surat jemputan majlis, rancang menu mingguan, ringkaskan artikel</small></label>
+<textarea id="tugas" data-k="tugas"></textarea>
+
+<label for="peranan">Peranan AI<small>Contoh: penulis profesional, pakar pemakanan, guru Matematik</small></label>
+<input id="peranan" data-k="peranan">
+
+<label for="konteks">Latar belakang / maklumat penting<small>Siapa, di mana, bila, kenapa, apa yang sudah ada</small></label>
+<textarea id="konteks" data-k="konteks"></textarea>
+
+<label for="audiens">Untuk siapa hasil ini?<small>Contoh: ibu bapa, pelanggan, murid darjah 5</small></label>
+<input id="audiens" data-k="audiens">
+
+<label for="nada">Gaya / nada</label>
+<select id="nada" data-k="nada">
+<option value="">(Biar AI pilih)</option>
+<option>Formal dan profesional</option><option>Santai dan mesra</option><option>Ringkas dan tepat</option>
+<option>Memujuk dan meyakinkan</option><option>Ceria dan kreatif</option><option>Mudah difahami oleh kanak-kanak</option>
+</select>
+
+<label for="format">Bentuk hasil</label>
+<select id="format" data-k="format">
+<option value="">(Biar AI pilih)</option>
+<option>Perenggan biasa</option><option>Senarai bernombor</option><option>Senarai titik</option>
+<option>Jadual</option><option>Langkah demi langkah</option><option>E-mel</option><option>Mesej WhatsApp</option><option>Kapsyen media sosial</option>
+</select>
+
+<label for="panjang">Panjang<small>Contoh: 150 patah perkataan, 5 perenggan, 1 muka surat</small></label>
+<input id="panjang" data-k="panjang">
+
+<label for="bahasa">Bahasa hasil</label>
+<select id="bahasa" data-k="bahasa">
+<option>Bahasa Melayu</option><option>English</option><option>Bahasa Melayu dan English</option>
+</select>
+
+<label for="wajib">Mesti ada<small>Perkara yang wajib dimasukkan</small></label>
+<textarea id="wajib" data-k="wajib"></textarea>
+
+<label for="elak">Mesti elak<small>Perkara yang tidak mahu</small></label>
+<textarea id="elak" data-k="elak"></textarea>
+
+<label for="contoh">Contoh / rujukan<small>Tampal contoh hasil yang anda suka (jika ada)</small></label>
+<textarea id="contoh" data-k="contoh"></textarea>
+
+<label class="chk"><input type="checkbox" id="tanya" data-k="tanya" checked> Suruh AI bertanya dahulu jika maklumat kurang jelas</label>
+</section>
+
+<section class="sticky">
+<label for="out" style="margin-top:0">Prompt anda</label>
+<textarea id="out" readonly></textarea>
+<div class="btns">
+<button id="salin" type="button">Salin prompt</button>
+<button id="reset" type="button" class="sec">Kosongkan</button>
+</div>
+<small id="msg" role="status" style="margin-top:8px"></small>
+</section>
+</main>
+
+<script>
+const f=[...document.querySelectorAll('[data-k]')], out=document.getElementById('out'), msg=document.getElementById('msg');
+const v=k=>{const e=f.find(x=>x.dataset.k===k);return e.type==='checkbox'?e.checked:e.value.trim()};
+
+function build(){
+  if(!v('tugas')){out.value='';return}
+  const s=[];
+  const add=(h,t)=>t&&s.push('## '+h+'\n'+t);
+  add('PERANAN',v('peranan')?'Anda ialah '+v('peranan')+'.':'Anda ialah pembantu yang pakar dan teliti.');
+  add('TUGASAN',v('tugas'));
+  add('LATAR BELAKANG',v('konteks'));
+  add('AUDIENS SASARAN',v('audiens'));
+  const g=[];
+  if(v('nada'))g.push('- Nada: '+v('nada'));
+  if(v('format'))g.push('- Format: '+v('format'));
+  if(v('panjang'))g.push('- Panjang: '+v('panjang'));
+  g.push('- Bahasa: '+v('bahasa'));
+  add('GAYA & FORMAT',g.join('\n'));
+  add('PERKARA WAJIB ADA',v('wajib'));
+  add('PERKARA WAJIB ELAK',v('elak'));
+  add('CONTOH / RUJUKAN',v('contoh'));
+  add('ARAHAN AKHIR',(v('tanya')?'Jika ada maklumat yang kurang jelas, tanya saya dahulu sebelum mula. ':'')+'Jangan reka fakta; jika tidak pasti, beritahu saya. Berikan hasil akhir terus, tanpa pengenalan yang panjang.');
+  out.value=s.join('\n\n');
+}
+
+const T={
+'Rancangan Pengajaran Harian (RPH)':{peranan:'guru berpengalaman dan pakar penyediaan RPH',tugas:'Sediakan Rancangan Pengajaran Harian untuk mata pelajaran [MATA PELAJARAN], tajuk [TAJUK], tahun/tingkatan [TAHUN], tempoh [MASA] minit.',konteks:'Kelas ada [BILANGAN] murid dengan tahap kemahiran campuran. Sumber yang ada: [BUKU TEKS / PROJEKTOR / DLL].',audiens:'Guru dan pentadbir sekolah',nada:'Formal dan profesional',format:'Jadual',wajib:'Objektif pembelajaran, kriteria kejayaan, set induksi, aktiviti isi pelajaran, penutup, penilaian, bahan bantu mengajar, aktiviti pemulihan dan pengayaan',elak:'Aktiviti yang memerlukan bahan mahal'},
+'Soalan Ujian / Kuiz':{peranan:'guru dan penggubal soalan peperiksaan',tugas:'Bina [BILANGAN] soalan [OBJEKTIF / SUBJEKTIF] untuk mata pelajaran [MATA PELAJARAN], tajuk [TAJUK], tahun/tingkatan [TAHUN].',konteks:'Soalan merangkumi tahap mudah, sederhana dan sukar dengan nisbah [CONTOH: 3:5:2].',audiens:'Murid [TAHUN]',nada:'Ringkas dan tepat',format:'Senarai bernombor',wajib:'Skema jawapan di hujung, dan tahap kesukaran bagi setiap soalan',elak:'Soalan yang mengelirukan atau mempunyai dua jawapan betul'},
+'Nota Ringkas Topik':{peranan:'guru yang pandai menerangkan dengan mudah',tugas:'Ringkaskan topik [TAJUK] bagi mata pelajaran [MATA PELAJARAN] menjadi nota ulang kaji yang mudah dihafal.',konteks:'Murid akan menduduki [UJIAN / PEPERIKSAAN] dalam masa [TEMPOH].',audiens:'Murid [TAHUN]',nada:'Ringkas dan tepat',format:'Senarai titik',panjang:'1 muka surat',wajib:'Istilah penting, rumus atau fakta utama, dan 3 soalan latihan di hujung',elak:'Ayat panjang dan istilah sukar tanpa penjelasan'},
+'Terangkan Konsep Dengan Mudah':{peranan:'guru yang sabar dan pandai memberi analogi',tugas:'Terangkan konsep [KONSEP] supaya mudah difahami.',konteks:'Murid sudah tahu [PERKARA ASAS] tetapi masih keliru tentang [BAHAGIAN SUKAR].',audiens:'Murid [TAHUN], umur [UMUR] tahun',nada:'Mudah difahami oleh kanak-kanak',format:'Langkah demi langkah',wajib:'Satu analogi harian dan dua contoh bernombor',elak:'Istilah teknikal tanpa penjelasan'},
+'Aktiviti Pembelajaran Kreatif':{peranan:'perancang aktiviti pembelajaran yang kreatif',tugas:'Cadangkan [BILANGAN] aktiviti pembelajaran yang menyeronokkan untuk topik [TAJUK] dalam mata pelajaran [MATA PELAJARAN].',konteks:'Tempoh setiap aktiviti [MASA] minit. Saiz kelas [BILANGAN] murid. Ruang: [KELAS / MAKMAL / LUAR].',audiens:'Murid [TAHUN]',nada:'Ceria dan kreatif',format:'Senarai bernombor',wajib:'Bahan diperlukan, langkah pelaksanaan dan cara menilai pembelajaran',elak:'Aktiviti yang menggunakan peralatan mahal atau berbahaya'},
+'Lembaran Kerja / Latihan':{peranan:'guru pembina lembaran kerja',tugas:'Sediakan lembaran kerja untuk tajuk [TAJUK], mata pelajaran [MATA PELAJARAN], dengan [BILANGAN] soalan bertahap daripada mudah ke sukar.',audiens:'Murid [TAHUN]',nada:'Ringkas dan tepat',format:'Senarai bernombor',wajib:'Arahan jelas, ruang jawapan, dan kunci jawapan berasingan',elak:'Soalan yang sama berulang'},
+'Komen Laporan Kemajuan Murid':{peranan:'guru kelas yang prihatin dan profesional',tugas:'Tulis komen laporan kemajuan untuk murid bernama [NAMA]. Kekuatan: [KEKUATAN]. Perlu diperbaiki: [KELEMAHAN].',konteks:'Prestasi murid: [KEPUTUSAN / PERUBAHAN SEMESTER INI].',audiens:'Ibu bapa murid',nada:'Formal dan profesional',format:'Perenggan biasa',panjang:'3 hingga 4 ayat',wajib:'Pujian ikhlas, satu cadangan penambahbaikan yang boleh dilakukan di rumah',elak:'Bahasa yang menjatuhkan semangat murid'},
+'Surat / Mesej Kepada Ibu Bapa':{peranan:'guru yang sopan dan jelas berkomunikasi',tugas:'Tulis surat kepada ibu bapa tentang [PERKARA, CONTOH: AKTIVITI / MESYUARAT PIBG / TUNGGAKAN YURAN].',konteks:'Tarikh: [TARIKH]. Masa dan tempat: [MASA, TEMPAT]. Tindakan yang diminta daripada ibu bapa: [TINDAKAN].',audiens:'Ibu bapa murid',nada:'Formal dan profesional',format:'E-mel',panjang:'1 muka surat',wajib:'Salam pembuka, butiran penting dalam senarai ringkas, dan nama serta jawatan penghantar di akhir',elak:'Bahasa yang terlalu keras'},
+'Bantu Belajar Sendiri (Pelajar)':{peranan:'tutor peribadi yang sabar',tugas:'Bantu saya memahami topik [TAJUK] dalam [MATA PELAJARAN] secara berperingkat.',konteks:'Saya pelajar [TAHUN]. Bahagian yang saya tidak faham: [BAHAGIAN].',audiens:'Pelajar [TAHUN]',nada:'Santai dan mesra',format:'Langkah demi langkah',wajib:'Berikan contoh, kemudian beri satu soalan latihan untuk saya cuba jawab sebelum anda tunjukkan jawapan',elak:'Terus beri semua jawapan tanpa penerangan'}
+};
+const tpl=document.getElementById('tpl');
+tpl.innerHTML='<option value="">(Tiada, isi sendiri)</option>'+Object.keys(T).map(k=>'<option>'+k+'</option>').join('');
+tpl.onchange=()=>{
+  const d=T[tpl.value];if(!d)return;
+  f.forEach(e=>{if(e.type==='checkbox')e.checked=true;else if(e.tagName==='SELECT')e.value=d[e.dataset.k]||(e.dataset.k==='bahasa'?'Bahasa Melayu':'');else e.value=d[e.dataset.k]||''});
+  build();save();msg.textContent='Templat dimuatkan. Gantikan teks dalam [kurungan siku].';
+};
+
+function save(){try{localStorage.mp=JSON.stringify(Object.fromEntries(f.map(e=>[e.dataset.k,e.type==='checkbox'?e.checked:e.value])))}catch{}}
+function load(){try{const d=JSON.parse(localStorage.mp||'{}');f.forEach(e=>{const x=d[e.dataset.k];if(x!==undefined)e.type==='checkbox'?e.checked=x:e.value=x})}catch{}}
+
+f.forEach(e=>e.addEventListener('input',()=>{build();save()}));
+document.getElementById('salin').onclick=async()=>{
+  if(!out.value){msg.textContent='Isi ruangan "Apa yang anda mahu AI buat?" dahulu.';return}
+  try{await navigator.clipboard.writeText(out.value);msg.textContent='Disalin. Sila tampal ke AI pilihan anda.'}
+  catch{out.select();msg.textContent='Tekan Ctrl+C untuk salin (teks sudah dipilih).'}
+};
+document.getElementById('reset').onclick=()=>{f.forEach(e=>e.type==='checkbox'?e.checked=true:e.tagName==='SELECT'?e.selectedIndex=0:e.value='');build();save();msg.textContent=''};
+load();build();
+</script>
+</body>
+</html>
