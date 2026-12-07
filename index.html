@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>Penjana Master Prompt</title>
 <meta name="description" content="Isi maklumat, dapatkan prompt tersusun yang boleh digunakan di ChatGPT, Claude, Gemini dan AI lain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,53 +11,70 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f4f1ea; --card:#fffdf8; --ink:#1c1b18; --mute:#5f5b52; --line:#d9d3c7;
-  --accent:#0b5d55; --accent-ink:#fff; --warn:#8a4b00; --code:#1c1b18; --code-ink:#ece8dd;
+  --paper:#f4f1ea; --card:#fffdf8; --ink:#1c1b18; --mute:#5f5b52; --line:#d9d3c7; --field:#a39c8d;
+  --accent:#0b5d55; --accent-hover:#094a44; --accent-ink:#fff; --soft:#e3efec;
+  --warn:#8a4b00; --mark:#fde9b0; --mark-ink:#4a2c00;
+  --sheet:#1c1b18; --sheet-ink:#ece8dd; --sheet-line:#3a3830;
   --r:6px; --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2.5rem;
 }
+@media(prefers-color-scheme:dark){:root{
+  --paper:#14130f; --card:#1d1b16; --ink:#ece8dd; --mute:#a9a395; --line:#34312a; --field:#6e6858;
+  --accent:#2bb5a5; --accent-hover:#47c9ba; --accent-ink:#04201d; --soft:#173a36;
+  --warn:#f0b35a; --mark:#5a4210; --mark-ink:#ffe7ad;
+  --sheet:#0c0b08; --sheet-ink:#ece8dd; --sheet-line:#2a2822;
+}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;padding-bottom:calc(5rem + env(safe-area-inset-bottom));counter-reset:step}
 .wrap{max-width:68rem;margin:0 auto;padding:0 var(--s4)}
 header{padding:var(--s6) 0 var(--s5);border-bottom:1px solid var(--line)}
 h1{margin:0;font:600 clamp(1.75rem,4vw,2.5rem)/1.1 Newsreader,Georgia,serif;letter-spacing:-.01em}
 header p{margin:var(--s3) 0 0;max-width:38rem;color:var(--mute)}
 main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:var(--s6);padding:var(--s5) 0 var(--s6);align-items:start}
 @media(max-width:900px){main{grid-template-columns:1fr;gap:var(--s5)}}
-h2{margin:0 0 var(--s3);font:600 1.25rem/1.2 Newsreader,Georgia,serif}
-fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:var(--s5) 0 var(--s4);min-width:0}
-legend{padding:0;margin-bottom:var(--s3);font:600 1.25rem/1.2 Newsreader,Georgia,serif;float:left;width:100%}
+h2{margin:0;font:600 1.25rem/1.2 Newsreader,Georgia,serif}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:var(--s5) 0 var(--s4);min-width:0;counter-increment:step}
+legend{float:left;width:100%;padding:0;margin-bottom:var(--s3);display:flex;align-items:center;gap:var(--s3);font:600 1.25rem/1.2 Newsreader,Georgia,serif}
+legend::before{content:counter(step);flex:none;display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1.5px solid var(--accent);border-radius:50%;color:var(--accent);font:600 .875rem/1 "Source Sans 3",system-ui,sans-serif}
 legend+*{clear:both}
-.hint{margin:0 0 var(--s3);color:var(--mute);font-size:.9375rem}
+.hint{margin:0 0 var(--s4);color:var(--mute);font-size:.9375rem}
+.grp+.grp{margin-top:var(--s4)}
+.gl{margin:0 0 var(--s2);color:var(--mute);font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.chip{min-height:44px;padding:var(--s2) var(--s3);font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;text-align:left}
-.chip:hover{border-color:var(--ink)}
+.chip{min-height:44px;padding:var(--s2) var(--s3);font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;text-align:left;transition:background-color .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--accent);background:var(--soft)}
 .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip[aria-pressed=true]::before{content:"\2713\00a0";font-weight:600}
 .field{margin-bottom:var(--s4)}
 .field:last-child{margin-bottom:0}
 label{display:block;font-weight:600}
 label small{display:block;margin-top:2px;font-weight:400;color:var(--mute);font-size:.9375rem}
-input,select,textarea{display:block;width:100%;margin-top:var(--s2);padding:.625rem .75rem;min-height:44px;font:inherit;color:var(--ink);background:var(--card);border:1px solid #a39c8d;border-radius:var(--r)}
+input,select,textarea{display:block;width:100%;margin-top:var(--s2);padding:.625rem .75rem;min-height:44px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--field);border-radius:var(--r);transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:var(--ink)}
 textarea{min-height:5.5rem;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,button:focus-visible,#out:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s4)}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
-.check{display:flex;gap:var(--s3);align-items:flex-start;font-weight:400;margin-top:var(--s2)}
+.check{display:flex;gap:var(--s3);align-items:flex-start;font-weight:400;margin-top:var(--s2);cursor:pointer}
 .check input{width:1.25rem;height:1.25rem;min-height:0;margin:.2rem 0 0;flex:none;accent-color:var(--accent)}
 
 .result{position:sticky;top:var(--s4)}
 @media(max-width:900px){.result{position:static}}
-.sheet{background:var(--code);color:var(--code-ink);border-radius:var(--r);padding:var(--s4)}
-#out{margin:0;min-height:22rem;max-height:60vh;background:transparent;color:inherit;border:0;padding:0;resize:vertical;font:.875rem/1.6 ui-monospace,Consolas,monospace}
-#out:focus-visible{outline-color:#fff}
-.meta{display:flex;justify-content:space-between;gap:var(--s3);margin:var(--s2) 0 var(--s3);color:var(--mute);font-size:.9375rem}
-#warn{color:var(--warn);font-weight:600}
-.btns{display:flex;gap:var(--s2)}
-button.main,button.alt{min-height:48px;padding:0 var(--s5);font:600 1rem "Source Sans 3",system-ui,sans-serif;border-radius:var(--r);cursor:pointer}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);margin-bottom:var(--s3)}
+#count{color:var(--mute);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.sheet{background:var(--sheet);color:var(--sheet-ink);border:1px solid var(--sheet-line);border-radius:var(--r);padding:var(--s4)}
+#out{min-height:22rem;max-height:60vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:.875rem/1.65 ui-monospace,Consolas,monospace;border-radius:2px}
+#out mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:2px}
+#out .empty{margin:0;color:#a9a395;font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;white-space:normal}
+#out .empty strong{color:var(--sheet-ink);font-weight:600}
+#warn{margin:var(--s3) 0 0;color:var(--warn);font-weight:600;font-size:.9375rem;min-height:1.5rem}
+.btns{display:flex;gap:var(--s2);margin-top:var(--s2)}
+button.main,button.alt{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 var(--s5);font:600 1rem "Source Sans 3",system-ui,sans-serif;border-radius:var(--r);cursor:pointer;transition:background-color .15s,border-color .15s}
 button.main{flex:1;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
-button.main:hover{background:#094a44}
-button.alt{background:transparent;color:var(--ink);border:1px solid #a39c8d}
+button.main:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--field)}
 button.alt:hover{border-color:var(--ink)}
+button svg{width:1.125rem;height:1.125rem;flex:none}
 #msg{min-height:1.5rem;margin:var(--s2) 0 0;color:var(--mute);font-size:.9375rem}
 .bar{display:none}
 @media(max-width:900px){
@@ -64,6 +82,7 @@ button.alt:hover{border-color:var(--ink)}
   .bar button{width:100%}
   .result .btns .main{display:none}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -76,8 +95,8 @@ button.alt:hover{border-color:var(--ink)}
 <form id="form" onsubmit="return false" autocomplete="off">
 <fieldset>
 <legend>Mula dengan templat</legend>
-<p class="hint">Pilih satu untuk mengisi borang. Gantikan teks dalam [kurungan siku] dengan maklumat anda.</p>
-<div class="chips" id="chips"></div>
+<p class="hint">Pilih satu untuk mengisi borang, atau langkau ke bawah dan isi sendiri.</p>
+<div id="chips"></div>
 </fieldset>
 
 <fieldset>
@@ -127,22 +146,30 @@ button.alt:hover{border-color:var(--ink)}
 </form>
 
 <aside class="result" aria-labelledby="h-out">
-<h2 id="h-out">Prompt anda</h2>
-<div class="sheet"><textarea id="out" readonly aria-labelledby="h-out" placeholder="Isi ruangan Tugasan atau pilih templat, prompt akan muncul di sini."></textarea></div>
-<div class="meta"><span id="count">0 patah perkataan</span><span id="warn"></span></div>
+<div class="head"><h2 id="h-out">Prompt anda</h2><span id="count">0 patah perkataan</span></div>
+<div class="sheet"><div id="out" tabindex="0" role="textbox" aria-readonly="true" aria-multiline="true" aria-labelledby="h-out"></div></div>
+<p id="warn" role="status"></p>
 <div class="btns">
-<button class="main" id="salin" type="button">Salin prompt</button>
+<button class="main" id="salin" type="button"></button>
 <button class="alt" id="reset" type="button">Kosongkan</button>
 </div>
 <p id="msg" role="status"></p>
 </aside>
 </main></div>
 
-<div class="bar"><button class="main" id="salin2" type="button">Salin prompt</button></div>
+<div class="bar"><button class="main" id="salin2" type="button"></button></div>
 
 <script>
 const f=[...document.querySelectorAll('[data-k]')], out=document.getElementById('out'), msg=document.getElementById('msg');
 const v=k=>{const e=f.find(x=>x.dataset.k===k);return e.type==='checkbox'?e.checked:e.value.trim()};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ICON={
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+const btnCopy=[document.getElementById('salin'),document.getElementById('salin2')];
+const setBtn=(ok)=>btnCopy.forEach(b=>b.innerHTML=(ok?ICON.ok:ICON.copy)+'<span>'+(ok?'Disalin':'Salin prompt')+'</span>');
+let text='';
 
 function build(){
   const s=[];
@@ -163,10 +190,11 @@ function build(){
     add('CONTOH / RUJUKAN',v('contoh'));
     add('ARAHAN AKHIR',(v('tanya')?'Jika ada maklumat yang kurang jelas, tanya saya dahulu sebelum mula. ':'')+'Jangan reka fakta; jika tidak pasti, beritahu saya. Berikan hasil akhir terus, tanpa pengenalan yang panjang.');
   }
-  out.value=s.join('\n\n');
-  const w=out.value.split(/\s+/).filter(Boolean).length, b=(out.value.match(/\[[^\]]+\]/g)||[]).length;
+  text=s.join('\n\n');
+  out.innerHTML=text?esc(text).replace(/\[[^\]\n]+\]/g,'<mark>$&</mark>'):'<p class="empty"><strong>Belum ada prompt.</strong> Isi ruangan Tugasan atau pilih satu templat di atas, dan prompt akan muncul di sini.</p>';
+  const w=text.split(/\s+/).filter(Boolean).length, b=(text.match(/\[[^\]\n]+\]/g)||[]).length;
   document.getElementById('count').textContent=w+' patah perkataan';
-  document.getElementById('warn').textContent=b?b+' ruang [ ] belum diganti':'';
+  document.getElementById('warn').textContent=b?b+' ruang [ ] belum diganti (ditanda kuning)':'';
 }
 
 const T={
@@ -180,29 +208,34 @@ const T={
 'Surat / Mesej Kepada Ibu Bapa':{peranan:'guru yang sopan dan jelas berkomunikasi',tugas:'Tulis surat kepada ibu bapa tentang [PERKARA, CONTOH: AKTIVITI / MESYUARAT PIBG / TUNGGAKAN YURAN].',konteks:'Tarikh: [TARIKH]. Masa dan tempat: [MASA, TEMPAT]. Tindakan yang diminta daripada ibu bapa: [TINDAKAN].',audiens:'Ibu bapa murid',nada:'Formal dan profesional',format:'E-mel',panjang:'1 muka surat',wajib:'Salam pembuka, butiran penting dalam senarai ringkas, dan nama serta jawatan penghantar di akhir',elak:'Bahasa yang terlalu keras'},
 'Bantu Belajar Sendiri (Pelajar)':{peranan:'tutor peribadi yang sabar',tugas:'Bantu saya memahami topik [TAJUK] dalam [MATA PELAJARAN] secara berperingkat.',konteks:'Saya pelajar [TAHUN]. Bahagian yang saya tidak faham: [BAHAGIAN].',audiens:'Pelajar [TAHUN]',nada:'Santai dan mesra',format:'Langkah demi langkah',wajib:'Berikan contoh, kemudian beri satu soalan latihan untuk saya cuba jawab sebelum anda tunjukkan jawapan',elak:'Terus beri semua jawapan tanpa penerangan'}
 };
+const G=[['Perancangan',['Rancangan Pengajaran Harian (RPH)','Aktiviti Pembelajaran Kreatif','Lembaran Kerja / Latihan']],
+ ['Penilaian',['Soalan Ujian / Kuiz','Komen Laporan Kemajuan Murid']],
+ ['Penerangan',['Nota Ringkas Topik','Terangkan Konsep Dengan Mudah','Bantu Belajar Sendiri (Pelajar)']],
+ ['Komunikasi',['Surat / Mesej Kepada Ibu Bapa']]];
 const chips=document.getElementById('chips');
-Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=k;b.setAttribute('aria-pressed','false');chips.append(b)});
+G.forEach(([n,ks])=>{const d=document.createElement('div');d.className='grp';d.innerHTML='<p class="gl">'+n+'</p><div class="chips"></div>';
+  ks.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=k;b.setAttribute('aria-pressed','false');d.lastChild.append(b)});chips.append(d)});
 chips.onclick=e=>{
   const b=e.target.closest('.chip');if(!b)return;
   const d=T[b.textContent];
   chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
   f.forEach(x=>{if(x.type==='checkbox')x.checked=true;else if(x.tagName==='SELECT')x.value=d[x.dataset.k]||(x.dataset.k==='bahasa'?'Bahasa Melayu':'');else x.value=d[x.dataset.k]||''});
-  build();save();msg.textContent='Templat dimuatkan. Gantikan teks dalam [kurungan siku].';
+  build();save();msg.textContent='Templat dimuatkan. Gantikan teks yang ditanda kuning.';
 };
 
 function save(){try{localStorage.mp=JSON.stringify(Object.fromEntries(f.map(e=>[e.dataset.k,e.type==='checkbox'?e.checked:e.value])))}catch{}}
 function load(){try{const d=JSON.parse(localStorage.mp||'{}');f.forEach(e=>{const x=d[e.dataset.k];if(x!==undefined)e.type==='checkbox'?e.checked=x:e.value=x})}catch{}}
 
 f.forEach(e=>e.addEventListener('input',()=>{build();save()}));
+let t;
 const copy=async()=>{
-  if(!out.value){msg.textContent='Isi ruangan Tugasan dahulu.';return}
-  try{await navigator.clipboard.writeText(out.value);msg.textContent='Disalin. Tampal ke AI pilihan anda.'}
-  catch{out.select();msg.textContent='Tekan Ctrl+C untuk salin (teks sudah dipilih).'}
+  if(!text){msg.textContent='Isi ruangan Tugasan dahulu.';return}
+  try{await navigator.clipboard.writeText(text);setBtn(true);msg.textContent='Disalin. Tampal ke AI pilihan anda.';clearTimeout(t);t=setTimeout(()=>setBtn(false),2000)}
+  catch{const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Tekan Ctrl+C untuk salin (teks sudah dipilih).'}
 };
-document.getElementById('salin').onclick=copy;
-document.getElementById('salin2').onclick=copy;
+btnCopy.forEach(b=>b.onclick=copy);
 document.getElementById('reset').onclick=()=>{f.forEach(e=>e.type==='checkbox'?e.checked=true:e.tagName==='SELECT'?e.selectedIndex=0:e.value='');chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));build();save();msg.textContent=''};
-load();build();
+setBtn(false);load();build();
 </script>
 </body>
 </html>
