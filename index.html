@@ -2,123 +2,171 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Penjana MASTER PROMPT</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Penjana Master Prompt</title>
+<meta name="description" content="Isi maklumat, dapatkan prompt tersusun yang boleh digunakan di ChatGPT, Claude, Gemini dan AI lain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
+:root{
+  --paper:#f4f1ea; --card:#fffdf8; --ink:#1c1b18; --mute:#5f5b52; --line:#d9d3c7;
+  --accent:#0b5d55; --accent-ink:#fff; --warn:#8a4b00; --code:#1c1b18; --code-ink:#ece8dd;
+  --r:6px; --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2.5rem;
+}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f6f4ef;color:#222}
-main{max-width:1000px;margin:0 auto;padding:20px;display:grid;gap:20px;grid-template-columns:1fr 1fr}
-@media(max-width:800px){main{grid-template-columns:1fr}}
-header{grid-column:1/-1}
-h1{margin:0;font-size:1.6rem}
-header p{margin:4px 0 0;color:#555}
-section{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 4px #0001}
-label{display:block;font-weight:600;margin-top:14px}
-label:first-child{margin-top:0}
-small{display:block;font-weight:400;color:#666}
-input,select,textarea{width:100%;margin-top:4px;padding:10px;font:inherit;border:1px solid #bbb;border-radius:8px;background:#fff}
-textarea{resize:vertical;min-height:70px}
-input:focus,select:focus,textarea:focus{outline:2px solid #0f766e;border-color:#0f766e}
-.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px}
-.chk input{width:auto;margin:0}
-#out{min-height:380px;font:14px/1.5 ui-monospace,Consolas,monospace;background:#fafafa}
-.btns{display:flex;gap:8px;margin-top:10px}
-button{padding:12px 18px;font:inherit;font-weight:600;border:0;border-radius:8px;cursor:pointer;background:#0f766e;color:#fff;flex:1}
-button.sec{background:#e5e1d8;color:#222;flex:0 0 auto}
-button:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
-.sticky{position:sticky;top:20px;align-self:start}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+.wrap{max-width:68rem;margin:0 auto;padding:0 var(--s4)}
+header{padding:var(--s6) 0 var(--s5);border-bottom:1px solid var(--line)}
+h1{margin:0;font:600 clamp(1.75rem,4vw,2.5rem)/1.1 Newsreader,Georgia,serif;letter-spacing:-.01em}
+header p{margin:var(--s3) 0 0;max-width:38rem;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:var(--s6);padding:var(--s5) 0 var(--s6);align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:var(--s5)}}
+h2{margin:0 0 var(--s3);font:600 1.25rem/1.2 Newsreader,Georgia,serif}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:var(--s5) 0 var(--s4);min-width:0}
+legend{padding:0;margin-bottom:var(--s3);font:600 1.25rem/1.2 Newsreader,Georgia,serif;float:left;width:100%}
+legend+*{clear:both}
+.hint{margin:0 0 var(--s3);color:var(--mute);font-size:.9375rem}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{min-height:44px;padding:var(--s2) var(--s3);font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.field{margin-bottom:var(--s4)}
+.field:last-child{margin-bottom:0}
+label{display:block;font-weight:600}
+label small{display:block;margin-top:2px;font-weight:400;color:var(--mute);font-size:.9375rem}
+input,select,textarea{display:block;width:100%;margin-top:var(--s2);padding:.625rem .75rem;min-height:44px;font:inherit;color:var(--ink);background:var(--card);border:1px solid #a39c8d;border-radius:var(--r)}
+textarea{min-height:5.5rem;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s4)}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.check{display:flex;gap:var(--s3);align-items:flex-start;font-weight:400;margin-top:var(--s2)}
+.check input{width:1.25rem;height:1.25rem;min-height:0;margin:.2rem 0 0;flex:none;accent-color:var(--accent)}
+
+.result{position:sticky;top:var(--s4)}
+@media(max-width:900px){.result{position:static}}
+.sheet{background:var(--code);color:var(--code-ink);border-radius:var(--r);padding:var(--s4)}
+#out{margin:0;min-height:22rem;max-height:60vh;background:transparent;color:inherit;border:0;padding:0;resize:vertical;font:.875rem/1.6 ui-monospace,Consolas,monospace}
+#out:focus-visible{outline-color:#fff}
+.meta{display:flex;justify-content:space-between;gap:var(--s3);margin:var(--s2) 0 var(--s3);color:var(--mute);font-size:.9375rem}
+#warn{color:var(--warn);font-weight:600}
+.btns{display:flex;gap:var(--s2)}
+button.main,button.alt{min-height:48px;padding:0 var(--s5);font:600 1rem "Source Sans 3",system-ui,sans-serif;border-radius:var(--r);cursor:pointer}
+button.main{flex:1;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
+button.main:hover{background:#094a44}
+button.alt{background:transparent;color:var(--ink);border:1px solid #a39c8d}
+button.alt:hover{border-color:var(--ink)}
+#msg{min-height:1.5rem;margin:var(--s2) 0 0;color:var(--mute);font-size:.9375rem}
+.bar{display:none}
+@media(max-width:900px){
+  .bar{display:block;position:fixed;inset:auto 0 0 0;padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+  .bar button{width:100%}
+  .result .btns .main{display:none}
+}
 </style>
 </head>
 <body>
-<main>
-<header>
-<h1>Penjana MASTER PROMPT</h1>
-<p>Isi maklumat di kiri. Prompt siap di kanan, salin dan tampal ke ChatGPT, Claude, Gemini, Copilot atau mana-mana AI.</p>
-</header>
+<header><div class="wrap">
+<h1>Penjana Master Prompt</h1>
+<p>Pilih templat atau isi sendiri. Prompt tersusun terbina di sebelah, sedia disalin ke ChatGPT, Claude, Gemini, Copilot atau AI lain.</p>
+</div></header>
 
-<section id="form">
-<label for="tpl">Pilih templat siap (pilihan)<small>Pilih, kemudian gantikan teks dalam [kurungan siku] dengan maklumat anda</small></label>
-<select id="tpl"></select>
-<label for="tugas">Apa yang anda mahu AI buat? *<small>Contoh: tulis surat jemputan majlis, rancang menu mingguan, ringkaskan artikel</small></label>
-<textarea id="tugas" data-k="tugas"></textarea>
+<div class="wrap"><main>
+<form id="form" onsubmit="return false" autocomplete="off">
+<fieldset>
+<legend>Mula dengan templat</legend>
+<p class="hint">Pilih satu untuk mengisi borang. Gantikan teks dalam [kurungan siku] dengan maklumat anda.</p>
+<div class="chips" id="chips"></div>
+</fieldset>
 
-<label for="peranan">Peranan AI<small>Contoh: penulis profesional, pakar pemakanan, guru Matematik</small></label>
-<input id="peranan" data-k="peranan">
+<fieldset>
+<legend>Tugasan</legend>
+<div class="field"><label for="tugas">Apa yang anda mahu AI buat? <small>Contoh: tulis surat jemputan majlis, rancang menu mingguan, ringkaskan artikel</small></label>
+<textarea id="tugas" data-k="tugas"></textarea></div>
+<div class="field"><label for="peranan">Peranan AI <small>Contoh: penulis profesional, pakar pemakanan, guru Matematik</small></label>
+<input id="peranan" data-k="peranan"></div>
+</fieldset>
 
-<label for="konteks">Latar belakang / maklumat penting<small>Siapa, di mana, bila, kenapa, apa yang sudah ada</small></label>
-<textarea id="konteks" data-k="konteks"></textarea>
+<fieldset>
+<legend>Konteks</legend>
+<div class="field"><label for="konteks">Latar belakang <small>Siapa, di mana, bila, kenapa, apa yang sudah ada</small></label>
+<textarea id="konteks" data-k="konteks"></textarea></div>
+<div class="field"><label for="audiens">Untuk siapa hasil ini? <small>Contoh: ibu bapa, pelanggan, murid darjah 5</small></label>
+<input id="audiens" data-k="audiens"></div>
+</fieldset>
 
-<label for="audiens">Untuk siapa hasil ini?<small>Contoh: ibu bapa, pelanggan, murid darjah 5</small></label>
-<input id="audiens" data-k="audiens">
-
-<label for="nada">Gaya / nada</label>
-<select id="nada" data-k="nada">
-<option value="">(Biar AI pilih)</option>
+<fieldset>
+<legend>Bentuk hasil</legend>
+<div class="row">
+<div class="field"><label for="nada">Nada</label>
+<select id="nada" data-k="nada"><option value="">Biar AI pilih</option>
 <option>Formal dan profesional</option><option>Santai dan mesra</option><option>Ringkas dan tepat</option>
-<option>Memujuk dan meyakinkan</option><option>Ceria dan kreatif</option><option>Mudah difahami oleh kanak-kanak</option>
-</select>
-
-<label for="format">Bentuk hasil</label>
-<select id="format" data-k="format">
-<option value="">(Biar AI pilih)</option>
-<option>Perenggan biasa</option><option>Senarai bernombor</option><option>Senarai titik</option>
-<option>Jadual</option><option>Langkah demi langkah</option><option>E-mel</option><option>Mesej WhatsApp</option><option>Kapsyen media sosial</option>
-</select>
-
-<label for="panjang">Panjang<small>Contoh: 150 patah perkataan, 5 perenggan, 1 muka surat</small></label>
-<input id="panjang" data-k="panjang">
-
-<label for="bahasa">Bahasa hasil</label>
-<select id="bahasa" data-k="bahasa">
-<option>Bahasa Melayu</option><option>English</option><option>Bahasa Melayu dan English</option>
-</select>
-
-<label for="wajib">Mesti ada<small>Perkara yang wajib dimasukkan</small></label>
-<textarea id="wajib" data-k="wajib"></textarea>
-
-<label for="elak">Mesti elak<small>Perkara yang tidak mahu</small></label>
-<textarea id="elak" data-k="elak"></textarea>
-
-<label for="contoh">Contoh / rujukan<small>Tampal contoh hasil yang anda suka (jika ada)</small></label>
-<textarea id="contoh" data-k="contoh"></textarea>
-
-<label class="chk"><input type="checkbox" id="tanya" data-k="tanya" checked> Suruh AI bertanya dahulu jika maklumat kurang jelas</label>
-</section>
-
-<section class="sticky">
-<label for="out" style="margin-top:0">Prompt anda</label>
-<textarea id="out" readonly></textarea>
-<div class="btns">
-<button id="salin" type="button">Salin prompt</button>
-<button id="reset" type="button" class="sec">Kosongkan</button>
+<option>Memujuk dan meyakinkan</option><option>Ceria dan kreatif</option><option>Mudah difahami oleh kanak-kanak</option></select></div>
+<div class="field"><label for="format">Format</label>
+<select id="format" data-k="format"><option value="">Biar AI pilih</option>
+<option>Perenggan biasa</option><option>Senarai bernombor</option><option>Senarai titik</option><option>Jadual</option>
+<option>Langkah demi langkah</option><option>E-mel</option><option>Mesej WhatsApp</option><option>Kapsyen media sosial</option></select></div>
+<div class="field"><label for="panjang">Panjang <small>Contoh: 150 patah perkataan, 1 muka surat</small></label>
+<input id="panjang" data-k="panjang"></div>
+<div class="field"><label for="bahasa">Bahasa</label>
+<select id="bahasa" data-k="bahasa"><option>Bahasa Melayu</option><option>English</option><option>Bahasa Melayu dan English</option></select></div>
 </div>
-<small id="msg" role="status" style="margin-top:8px"></small>
-</section>
-</main>
+</fieldset>
+
+<fieldset>
+<legend>Syarat</legend>
+<div class="field"><label for="wajib">Mesti ada <small>Perkara yang wajib dimasukkan</small></label>
+<textarea id="wajib" data-k="wajib"></textarea></div>
+<div class="field"><label for="elak">Mesti elak <small>Perkara yang tidak mahu</small></label>
+<textarea id="elak" data-k="elak"></textarea></div>
+<div class="field"><label for="contoh">Contoh hasil yang anda suka <small>Pilihan. Tampal teks rujukan di sini</small></label>
+<textarea id="contoh" data-k="contoh"></textarea></div>
+<label class="check"><input type="checkbox" id="tanya" data-k="tanya" checked><span>Suruh AI bertanya dahulu jika maklumat kurang jelas</span></label>
+</fieldset>
+</form>
+
+<aside class="result" aria-labelledby="h-out">
+<h2 id="h-out">Prompt anda</h2>
+<div class="sheet"><textarea id="out" readonly aria-labelledby="h-out" placeholder="Isi ruangan Tugasan atau pilih templat, prompt akan muncul di sini."></textarea></div>
+<div class="meta"><span id="count">0 patah perkataan</span><span id="warn"></span></div>
+<div class="btns">
+<button class="main" id="salin" type="button">Salin prompt</button>
+<button class="alt" id="reset" type="button">Kosongkan</button>
+</div>
+<p id="msg" role="status"></p>
+</aside>
+</main></div>
+
+<div class="bar"><button class="main" id="salin2" type="button">Salin prompt</button></div>
 
 <script>
 const f=[...document.querySelectorAll('[data-k]')], out=document.getElementById('out'), msg=document.getElementById('msg');
 const v=k=>{const e=f.find(x=>x.dataset.k===k);return e.type==='checkbox'?e.checked:e.value.trim()};
 
 function build(){
-  if(!v('tugas')){out.value='';return}
   const s=[];
-  const add=(h,t)=>t&&s.push('## '+h+'\n'+t);
-  add('PERANAN',v('peranan')?'Anda ialah '+v('peranan')+'.':'Anda ialah pembantu yang pakar dan teliti.');
-  add('TUGASAN',v('tugas'));
-  add('LATAR BELAKANG',v('konteks'));
-  add('AUDIENS SASARAN',v('audiens'));
-  const g=[];
-  if(v('nada'))g.push('- Nada: '+v('nada'));
-  if(v('format'))g.push('- Format: '+v('format'));
-  if(v('panjang'))g.push('- Panjang: '+v('panjang'));
-  g.push('- Bahasa: '+v('bahasa'));
-  add('GAYA & FORMAT',g.join('\n'));
-  add('PERKARA WAJIB ADA',v('wajib'));
-  add('PERKARA WAJIB ELAK',v('elak'));
-  add('CONTOH / RUJUKAN',v('contoh'));
-  add('ARAHAN AKHIR',(v('tanya')?'Jika ada maklumat yang kurang jelas, tanya saya dahulu sebelum mula. ':'')+'Jangan reka fakta; jika tidak pasti, beritahu saya. Berikan hasil akhir terus, tanpa pengenalan yang panjang.');
+  if(v('tugas')){
+    const add=(h,t)=>t&&s.push('## '+h+'\n'+t);
+    add('PERANAN',v('peranan')?'Anda ialah '+v('peranan')+'.':'Anda ialah pembantu yang pakar dan teliti.');
+    add('TUGASAN',v('tugas'));
+    add('LATAR BELAKANG',v('konteks'));
+    add('AUDIENS SASARAN',v('audiens'));
+    const g=[];
+    if(v('nada'))g.push('- Nada: '+v('nada'));
+    if(v('format'))g.push('- Format: '+v('format'));
+    if(v('panjang'))g.push('- Panjang: '+v('panjang'));
+    g.push('- Bahasa: '+v('bahasa'));
+    add('GAYA & FORMAT',g.join('\n'));
+    add('PERKARA WAJIB ADA',v('wajib'));
+    add('PERKARA WAJIB ELAK',v('elak'));
+    add('CONTOH / RUJUKAN',v('contoh'));
+    add('ARAHAN AKHIR',(v('tanya')?'Jika ada maklumat yang kurang jelas, tanya saya dahulu sebelum mula. ':'')+'Jangan reka fakta; jika tidak pasti, beritahu saya. Berikan hasil akhir terus, tanpa pengenalan yang panjang.');
+  }
   out.value=s.join('\n\n');
+  const w=out.value.split(/\s+/).filter(Boolean).length, b=(out.value.match(/\[[^\]]+\]/g)||[]).length;
+  document.getElementById('count').textContent=w+' patah perkataan';
+  document.getElementById('warn').textContent=b?b+' ruang [ ] belum diganti':'';
 }
 
 const T={
@@ -132,11 +180,13 @@ const T={
 'Surat / Mesej Kepada Ibu Bapa':{peranan:'guru yang sopan dan jelas berkomunikasi',tugas:'Tulis surat kepada ibu bapa tentang [PERKARA, CONTOH: AKTIVITI / MESYUARAT PIBG / TUNGGAKAN YURAN].',konteks:'Tarikh: [TARIKH]. Masa dan tempat: [MASA, TEMPAT]. Tindakan yang diminta daripada ibu bapa: [TINDAKAN].',audiens:'Ibu bapa murid',nada:'Formal dan profesional',format:'E-mel',panjang:'1 muka surat',wajib:'Salam pembuka, butiran penting dalam senarai ringkas, dan nama serta jawatan penghantar di akhir',elak:'Bahasa yang terlalu keras'},
 'Bantu Belajar Sendiri (Pelajar)':{peranan:'tutor peribadi yang sabar',tugas:'Bantu saya memahami topik [TAJUK] dalam [MATA PELAJARAN] secara berperingkat.',konteks:'Saya pelajar [TAHUN]. Bahagian yang saya tidak faham: [BAHAGIAN].',audiens:'Pelajar [TAHUN]',nada:'Santai dan mesra',format:'Langkah demi langkah',wajib:'Berikan contoh, kemudian beri satu soalan latihan untuk saya cuba jawab sebelum anda tunjukkan jawapan',elak:'Terus beri semua jawapan tanpa penerangan'}
 };
-const tpl=document.getElementById('tpl');
-tpl.innerHTML='<option value="">(Tiada, isi sendiri)</option>'+Object.keys(T).map(k=>'<option>'+k+'</option>').join('');
-tpl.onchange=()=>{
-  const d=T[tpl.value];if(!d)return;
-  f.forEach(e=>{if(e.type==='checkbox')e.checked=true;else if(e.tagName==='SELECT')e.value=d[e.dataset.k]||(e.dataset.k==='bahasa'?'Bahasa Melayu':'');else e.value=d[e.dataset.k]||''});
+const chips=document.getElementById('chips');
+Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=k;b.setAttribute('aria-pressed','false');chips.append(b)});
+chips.onclick=e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  const d=T[b.textContent];
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  f.forEach(x=>{if(x.type==='checkbox')x.checked=true;else if(x.tagName==='SELECT')x.value=d[x.dataset.k]||(x.dataset.k==='bahasa'?'Bahasa Melayu':'');else x.value=d[x.dataset.k]||''});
   build();save();msg.textContent='Templat dimuatkan. Gantikan teks dalam [kurungan siku].';
 };
 
@@ -144,12 +194,14 @@ function save(){try{localStorage.mp=JSON.stringify(Object.fromEntries(f.map(e=>[
 function load(){try{const d=JSON.parse(localStorage.mp||'{}');f.forEach(e=>{const x=d[e.dataset.k];if(x!==undefined)e.type==='checkbox'?e.checked=x:e.value=x})}catch{}}
 
 f.forEach(e=>e.addEventListener('input',()=>{build();save()}));
-document.getElementById('salin').onclick=async()=>{
-  if(!out.value){msg.textContent='Isi ruangan "Apa yang anda mahu AI buat?" dahulu.';return}
-  try{await navigator.clipboard.writeText(out.value);msg.textContent='Disalin. Sila tampal ke AI pilihan anda.'}
+const copy=async()=>{
+  if(!out.value){msg.textContent='Isi ruangan Tugasan dahulu.';return}
+  try{await navigator.clipboard.writeText(out.value);msg.textContent='Disalin. Tampal ke AI pilihan anda.'}
   catch{out.select();msg.textContent='Tekan Ctrl+C untuk salin (teks sudah dipilih).'}
 };
-document.getElementById('reset').onclick=()=>{f.forEach(e=>e.type==='checkbox'?e.checked=true:e.tagName==='SELECT'?e.selectedIndex=0:e.value='');build();save();msg.textContent=''};
+document.getElementById('salin').onclick=copy;
+document.getElementById('salin2').onclick=copy;
+document.getElementById('reset').onclick=()=>{f.forEach(e=>e.type==='checkbox'?e.checked=true:e.tagName==='SELECT'?e.selectedIndex=0:e.value='');chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));build();save();msg.textContent=''};
 load();build();
 </script>
 </body>
