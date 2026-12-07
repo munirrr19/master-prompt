@@ -16,7 +16,7 @@
 <meta name="description" content="Isi maklumat, dapatkan prompt tersusun yang boleh digunakan di ChatGPT, Claude, Gemini dan AI lain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f3efe6; --card:#fffdf9; --ink:#1c1b18; --mute:#5f5b52; --line:#e3ddd0; --field:#8f8778;
@@ -27,26 +27,26 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button,select,label,.check{touch-action:manipulation}
-body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.55 "Source Sans 3",system-ui,sans-serif;padding-bottom:calc(5rem + env(safe-area-inset-bottom));counter-reset:step}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 "Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:calc(5rem + env(safe-area-inset-bottom));counter-reset:step}
 .wrap{max-width:70rem;margin:0 auto;padding:0 max(var(--s4),env(safe-area-inset-right)) 0 max(var(--s4),env(safe-area-inset-left))}
 
 header{background:var(--accent);color:var(--accent-ink);padding:calc(var(--s5) + env(safe-area-inset-top)) 0 calc(var(--s6) + var(--s5))}
 .brand{display:flex;align-items:center;gap:var(--s3)}
 .brand svg{flex:none;width:3rem;height:3rem}
-h1{margin:0;font:600 clamp(1.75rem,5vw,3rem)/1.08 Newsreader,Georgia,serif;letter-spacing:-.015em;text-wrap:balance}
+h1{margin:0;font:800 clamp(1.625rem,4.5vw,2.75rem)/1.15 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.015em;text-wrap:balance}
 header p{margin:var(--s4) 0 0;max-width:34rem;color:var(--on-accent-mute);font-size:clamp(1.0625rem,2vw,1.25rem);text-wrap:pretty}
 header mark{background:var(--mark);color:var(--mark-ink);padding:0 .1em;border-radius:3px}
 
 main{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s5);margin-top:calc(-1 * var(--s6));padding-bottom:var(--s6);align-items:start}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:var(--s4)}}
-h2{margin:0;font:600 1.375rem/1.2 Newsreader,Georgia,serif}
+h2{margin:0;font:700 1.25rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif}
 fieldset,.result{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);margin:0;min-width:0}
 @media(max-width:520px){fieldset,.result{padding:var(--s5) var(--s4)}}
 fieldset{counter-increment:step}
 fieldset+fieldset{margin-top:var(--s4)}
 fieldset:first-of-type,.result{box-shadow:0 10px 30px -18px rgb(28 27 24/.35)}
-legend{float:left;width:100%;padding:0;margin-bottom:var(--s4);display:flex;align-items:center;gap:var(--s3);font:600 1.375rem/1.2 Newsreader,Georgia,serif}
-legend::before{content:counter(step);flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--soft);color:var(--accent);font:600 .9375rem/1 "Source Sans 3",system-ui,sans-serif}
+legend{float:left;width:100%;padding:0;margin-bottom:var(--s4);display:flex;align-items:center;gap:var(--s3);font:700 1.25rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif}
+legend::before{content:counter(step);flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--soft);color:var(--accent);font:600 .9375rem/1 "Plus Jakarta Sans",system-ui,sans-serif}
 legend+*{clear:both}
 .hint{margin:0 0 var(--s4);color:var(--mute);font-size:1rem}
 .field{margin-bottom:var(--s5)}
@@ -71,11 +71,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .sheet{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:var(--s4)}
 #out{min-height:16rem;max-height:calc(100vh - 17rem);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:.875rem/1.7 ui-monospace,Consolas,monospace;border-radius:2px}
 #out mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:2px}
-#out .empty{margin:0;color:var(--mute);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;white-space:normal}
+#out .empty{margin:0;color:var(--mute);font:1rem/1.55 "Plus Jakarta Sans",system-ui,sans-serif;white-space:normal}
 #out .empty strong{color:var(--ink);font-weight:600}
 #warn{margin:var(--s3) 0 0;color:var(--warn);font-weight:600;font-size:.9375rem;min-height:1.5rem}
 .btns{display:flex;gap:var(--s2);margin-top:var(--s2)}
-button.main,button.alt{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:52px;padding:0 var(--s5);font:600 1.0625rem "Source Sans 3",system-ui,sans-serif;border-radius:var(--r);cursor:pointer;transition:background-color .15s,border-color .15s}
+button.main,button.alt{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:52px;padding:0 var(--s5);font:600 1.0625rem "Plus Jakarta Sans",system-ui,sans-serif;border-radius:var(--r);cursor:pointer;transition:background-color .15s,border-color .15s}
 button.main{flex:1;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
 button.main:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 button.alt{background:transparent;color:var(--ink);border:1px solid var(--field)}
@@ -216,6 +216,7 @@ function build(){
 }
 
 const T={
+'Kertas Kerja Program':{peranan:'guru penyelaras program yang berpengalaman menyediakan kertas kerja yang mudah diluluskan pentadbir',tugas:'Sediakan kertas kerja cadangan program [NAMA PROGRAM].',konteks:'Anjuran: [UNIT / PANITIA]. Cadangan tarikh, masa dan tempat: [TARIKH, MASA, TEMPAT]. Sasaran: [KUMPULAN DAN BILANGAN]. Masalah atau keperluan yang mendorong program: [HURAIAN]. Cadangan aktiviti: [AKTIVITI]. Anggaran perbelanjaan dan sumber peruntukan: [BUTIRAN].',audiens:'Guru Besar atau Pengetua dan pentadbir sekolah',nada:'Formal dan profesional',format:'Perenggan biasa',wajib:'Susunan bernombor: 1.0 Tujuan, 2.0 Latar belakang dan rasional, 3.0 Objektif yang boleh diukur, 4.0 Butiran program (nama, tarikh, masa, tempat, sasaran, anjuran), 5.0 Jawatankuasa dan tugas dalam jadual, 6.0 Tentatif dalam jadual, 7.0 Anggaran perbelanjaan dalam jadual (perkara, kuantiti, harga seunit, jumlah) berserta jumlah keseluruhan dan sumber peruntukan, 8.0 Risiko dan langkah keselamatan, 9.0 Penilaian kejayaan berbanding setiap objektif, 10.0 Penutup dan permohonan kelulusan. Akhiri dengan ruang Disediakan oleh, Disemak oleh dan Diluluskan oleh berserta ulasan. Semak semula pengiraan jumlah belanjawan',elak:'Mereka harga, nama, tarikh atau data yang tidak diberikan, objektif yang kabur, dan latar belakang yang meleret'},
 'Minit Mesyuarat':{peranan:'setiausaha mesyuarat di sekolah yang mahir menulis minit mengikut format rasmi perkhidmatan awam Malaysia',tugas:'Sediakan minit [NAMA MESYUARAT] Bil. [BIL/TAHUN] berdasarkan catatan saya.',konteks:'Tarikh: [TARIKH]. Masa: [MASA]. Tempat: [TEMPAT]. Pengerusi: [NAMA DAN JAWATAN]. Hadir: [SENARAI]. Tidak hadir dan sebab: [SENARAI ATAU TIADA]. Catatan perbincangan mengikut agenda: [TAMPAL CATATAN].',audiens:'Ahli mesyuarat dan pentadbir sekolah',nada:'Formal dan profesional',format:'Perenggan biasa',wajib:'Susunan: tajuk dengan bilangan mesyuarat, butiran tarikh, masa dan tempat, senarai hadir dan tidak hadir, 1.0 Perutusan Pengerusi, 2.0 Pengesahan minit mesyuarat lalu (pencadang dan penyokong), 3.0 Perkara berbangkit, 4.0 dan seterusnya mengikut agenda, 5.0 atau nombor berikutnya Hal-hal lain, penangguhan mesyuarat, serta ruang Disediakan oleh dan Disahkan oleh. Nombor perenggan bersambung (1.1, 1.2), ayat laporan yang ringkas, dan setiap keputusan disertakan lajur Tindakan (siapa dan tarikh akhir). Akhiri dengan jadual ringkasan tindakan susulan',elak:'Mereka nama, keputusan, pencadang, penyokong atau tarikh yang tidak ada dalam catatan, bahasa percakapan, dan pendapat peribadi penulis'},
 'One Page Report (OPR)':{peranan:'setiausaha program di sekolah yang berpengalaman menyediakan One Page Report (OPR) yang padat dan kemas',tugas:'Sediakan One Page Report (OPR) bagi program [NAMA PROGRAM].',konteks:'Tarikh: [TARIKH]. Masa: [MASA]. Tempat: [TEMPAT]. Anjuran: [UNIT / PANITIA]. Sasaran dan kehadiran: [KUMPULAN DAN BILANGAN]. Apa yang berlaku semasa program: [AKTIVITI UTAMA]. Masalah yang timbul: [MASALAH ATAU TIADA].',audiens:'Pentadbir sekolah dan pegawai penyelia',nada:'Formal dan profesional',format:'Jadual',panjang:'1 muka surat',wajib:'Susunan: tajuk program, butiran asas dalam jadual (tarikh, masa, tempat, anjuran, sasaran, kehadiran), objektif yang boleh diukur (2 hingga 3), ringkasan aktiviti, impak atau pencapaian berbanding setiap objektif, kekuatan, kelemahan, penambahbaikan, ruang 4 gambar dengan cadangan kapsyen, serta ruang Disediakan oleh dan Disahkan oleh. Guna ayat pendek dalam bentuk laporan lepas dan pastikan semuanya muat pada satu muka surat A4',elak:'Mereka angka kehadiran, nama, keputusan atau maklum balas yang tidak diberikan, ayat berbunga-bunga, dan huraian panjang'},
 'Buku Program':{peranan:'urus setia majlis sekolah yang berpengalaman menyusun buku program rasmi mengikut protokol',tugas:'Sediakan kandungan buku program bagi [NAMA MAJLIS / PROGRAM].',konteks:'Tarikh: [TARIKH]. Masa: [MASA]. Tempat: [TEMPAT]. Anjuran: [SEKOLAH / UNIT]. Tema: [TEMA]. Tetamu kehormat: [NAMA DAN JAWATAN]. Atur cara yang diketahui: [SENARAI ATUR CARA]. Jawatankuasa: [SENARAI AJK].',audiens:'Tetamu jemputan, guru, ibu bapa dan murid',nada:'Formal dan profesional',format:'Perenggan biasa',wajib:'Susun mengikut muka surat: muka depan, kandungan, kata alu-aluan Guru Besar atau Pengetua, kata aluan pengerusi program, latar belakang dan objektif, atur cara dengan masa dalam jadual, senarai jawatankuasa dalam jadual, ruang lirik lagu rasmi, doa ringkas dan penutup atau penghargaan. Gunakan gelaran dan susunan protokol yang betul serta tandakan setiap muka surat. Bagi lagu rasmi, letak tajuk dan ruang sahaja untuk ditampal sendiri',elak:'Mereka nama, jawatan atau gelaran yang tidak diberikan, menulis lirik lagu daripada ingatan, atur cara yang bertindih masa, dan ucapan yang terlalu panjang'},
@@ -237,7 +238,7 @@ const T={
 const G=[['Perancangan',['Rancangan Pengajaran Harian (RPH)','Aktiviti Pembelajaran Kreatif','Lembaran Kerja / Latihan']],
  ['Penilaian',['Soalan Ujian / Kuiz','Komen Laporan Kemajuan Murid']],
  ['Penerangan',['Nota Ringkas Topik','Terangkan Konsep Dengan Mudah','Bantu Belajar Sendiri (Pelajar)']],
- ['Laporan dan program',['Minit Mesyuarat','One Page Report (OPR)','Buku Program']],
+ ['Laporan dan program',['Kertas Kerja Program','Minit Mesyuarat','One Page Report (OPR)','Buku Program']],
  ['Komunikasi',['Surat / Mesej Kepada Ibu Bapa']],
  ['Projek kreatif dan digital',['Game Pendidikan (HTML)','Game Interaktif (HTML)','Slaid Pendidikan','Video Affiliate (Gemini / Flow)','Gambar Produk Affiliate (Gemini / Flow)']]];
 const tpl=document.getElementById('tpl');
