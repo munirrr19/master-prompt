@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f1ea">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,15 +22,9 @@
   --paper:#f4f1ea; --card:#fffdf8; --ink:#1c1b18; --mute:#5f5b52; --line:#d9d3c7; --field:#a39c8d;
   --accent:#0b5d55; --accent-hover:#094a44; --accent-ink:#fff; --soft:#e3efec;
   --warn:#8a4b00; --mark:#fde9b0; --mark-ink:#4a2c00;
-  --sheet:#1c1b18; --sheet-ink:#ece8dd; --sheet-line:#3a3830;
+  --sheet:#fffdf8; --sheet-ink:#1c1b18; --sheet-line:#d9d4c7;
   --r:6px; --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2.5rem;
 }
-@media(prefers-color-scheme:dark){:root{
-  --paper:#14130f; --card:#1d1b16; --ink:#ece8dd; --mute:#a9a395; --line:#34312a; --field:#6e6858;
-  --accent:#2bb5a5; --accent-hover:#47c9ba; --accent-ink:#04201d; --soft:#173a36;
-  --warn:#f0b35a; --mark:#5a4210; --mark-ink:#ffe7ad;
-  --sheet:#0c0b08; --sheet-ink:#ece8dd; --sheet-line:#2a2822;
-}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button,select,label,.check{touch-action:manipulation}
@@ -217,6 +210,7 @@ function build(){
 }
 
 const T={
+'Minit Mesyuarat':{peranan:'setiausaha mesyuarat di sekolah yang mahir menulis minit mengikut format rasmi perkhidmatan awam Malaysia',tugas:'Sediakan minit [NAMA MESYUARAT] Bil. [BIL/TAHUN] berdasarkan catatan saya.',konteks:'Tarikh: [TARIKH]. Masa: [MASA]. Tempat: [TEMPAT]. Pengerusi: [NAMA DAN JAWATAN]. Hadir: [SENARAI]. Tidak hadir dan sebab: [SENARAI ATAU TIADA]. Catatan perbincangan mengikut agenda: [TAMPAL CATATAN].',audiens:'Ahli mesyuarat dan pentadbir sekolah',nada:'Formal dan profesional',format:'Perenggan biasa',wajib:'Susunan: tajuk dengan bilangan mesyuarat, butiran tarikh, masa dan tempat, senarai hadir dan tidak hadir, 1.0 Perutusan Pengerusi, 2.0 Pengesahan minit mesyuarat lalu (pencadang dan penyokong), 3.0 Perkara berbangkit, 4.0 dan seterusnya mengikut agenda, 5.0 atau nombor berikutnya Hal-hal lain, penangguhan mesyuarat, serta ruang Disediakan oleh dan Disahkan oleh. Nombor perenggan bersambung (1.1, 1.2), ayat laporan yang ringkas, dan setiap keputusan disertakan lajur Tindakan (siapa dan tarikh akhir). Akhiri dengan jadual ringkasan tindakan susulan',elak:'Mereka nama, keputusan, pencadang, penyokong atau tarikh yang tidak ada dalam catatan, bahasa percakapan, dan pendapat peribadi penulis'},
 'One Page Report (OPR)':{peranan:'setiausaha program di sekolah yang berpengalaman menyediakan One Page Report (OPR) yang padat dan kemas',tugas:'Sediakan One Page Report (OPR) bagi program [NAMA PROGRAM].',konteks:'Tarikh: [TARIKH]. Masa: [MASA]. Tempat: [TEMPAT]. Anjuran: [UNIT / PANITIA]. Sasaran dan kehadiran: [KUMPULAN DAN BILANGAN]. Apa yang berlaku semasa program: [AKTIVITI UTAMA]. Masalah yang timbul: [MASALAH ATAU TIADA].',audiens:'Pentadbir sekolah dan pegawai penyelia',nada:'Formal dan profesional',format:'Jadual',panjang:'1 muka surat',wajib:'Susunan: tajuk program, butiran asas dalam jadual (tarikh, masa, tempat, anjuran, sasaran, kehadiran), objektif yang boleh diukur (2 hingga 3), ringkasan aktiviti, impak atau pencapaian berbanding setiap objektif, kekuatan, kelemahan, penambahbaikan, ruang 4 gambar dengan cadangan kapsyen, serta ruang Disediakan oleh dan Disahkan oleh. Guna ayat pendek dalam bentuk laporan lepas dan pastikan semuanya muat pada satu muka surat A4',elak:'Mereka angka kehadiran, nama, keputusan atau maklum balas yang tidak diberikan, ayat berbunga-bunga, dan huraian panjang'},
 'Buku Program':{peranan:'urus setia majlis sekolah yang berpengalaman menyusun buku program rasmi mengikut protokol',tugas:'Sediakan kandungan buku program bagi [NAMA MAJLIS / PROGRAM].',konteks:'Tarikh: [TARIKH]. Masa: [MASA]. Tempat: [TEMPAT]. Anjuran: [SEKOLAH / UNIT]. Tema: [TEMA]. Tetamu kehormat: [NAMA DAN JAWATAN]. Atur cara yang diketahui: [SENARAI ATUR CARA]. Jawatankuasa: [SENARAI AJK].',audiens:'Tetamu jemputan, guru, ibu bapa dan murid',nada:'Formal dan profesional',format:'Perenggan biasa',wajib:'Susun mengikut muka surat: muka depan, kandungan, kata alu-aluan Guru Besar atau Pengetua, kata aluan pengerusi program, latar belakang dan objektif, atur cara dengan masa dalam jadual, senarai jawatankuasa dalam jadual, ruang lirik lagu rasmi, doa ringkas dan penutup atau penghargaan. Gunakan gelaran dan susunan protokol yang betul serta tandakan setiap muka surat. Bagi lagu rasmi, letak tajuk dan ruang sahaja untuk ditampal sendiri',elak:'Mereka nama, jawatan atau gelaran yang tidak diberikan, menulis lirik lagu daripada ingatan, atur cara yang bertindih masa, dan ucapan yang terlalu panjang'},
 'Rancangan Pengajaran Harian (RPH)':{peranan:'guru cemerlang dan pakar penyediaan RPH selaras DSKP Malaysia',tugas:'Sediakan Rancangan Pengajaran Harian lengkap untuk mata pelajaran [MATA PELAJARAN], tahun/tingkatan [TAHUN], tajuk [TAJUK], tempoh [MASA] minit.',konteks:'Kurikulum: [KSSR / KSSM]. Standard Kandungan dan Standard Pembelajaran: [NOMBOR ATAU TEKS DSKP; JIKA TIADA, CADANGKAN YANG SESUAI]. Kelas ada [BILANGAN] murid dengan tahap kemahiran campuran. Sumber yang ada: [BUKU TEKS / PROJEKTOR / DLL].',audiens:'Guru dan pentadbir sekolah (untuk semakan)',nada:'Formal dan profesional',format:'Jadual',wajib:'Standard Kandungan dan Standard Pembelajaran, objektif pembelajaran, kriteria kejayaan yang boleh diukur, elemen merentas kurikulum, aras KBAT, langkah P&P berperingkat (set induksi, perkembangan, penutup) dengan anggaran minit setiap langkah yang jumlahnya sama dengan tempoh, peranan guru dan murid, aktiviti pembezaan (pemulihan dan pengayaan), pentaksiran bilik darjah dengan petunjuk Tahap Penguasaan, bahan bantu mengajar, dan ruang refleksi',elak:'Aktiviti yang memerlukan bahan mahal, langkah yang terlalu umum seperti guru menerangkan sahaja tanpa aktiviti murid'},
@@ -237,7 +231,7 @@ const T={
 const G=[['Perancangan',['Rancangan Pengajaran Harian (RPH)','Aktiviti Pembelajaran Kreatif','Lembaran Kerja / Latihan']],
  ['Penilaian',['Soalan Ujian / Kuiz','Komen Laporan Kemajuan Murid']],
  ['Penerangan',['Nota Ringkas Topik','Terangkan Konsep Dengan Mudah','Bantu Belajar Sendiri (Pelajar)']],
- ['Laporan dan program',['One Page Report (OPR)','Buku Program']],
+ ['Laporan dan program',['Minit Mesyuarat','One Page Report (OPR)','Buku Program']],
  ['Komunikasi',['Surat / Mesej Kepada Ibu Bapa']],
  ['Projek kreatif dan digital',['Game Pendidikan (HTML)','Game Interaktif (HTML)','Slaid Pendidikan','Video Affiliate (Gemini / Flow)','Gambar Produk Affiliate (Gemini / Flow)']]];
 const tpl=document.getElementById('tpl');
